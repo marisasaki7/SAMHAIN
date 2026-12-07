@@ -107,17 +107,24 @@ script /Plugins/lvui_26/_system/macros.txt
 
 bookmark Day_1_Decisions
 
+if (( *hasTalkedToMaria) &&
+    ( *hasTalkedToAlice) &&
+    ( *hasTalkedToYuri)
+    {
+        jump end
+    }
+
 ~touchableRes UI/SPR_ChoicesTextBox.png UI/SPR_ChoicesTextBox.png UI/SPR_ChoicesTextBox.png
-~button id_choice_0 82 97 102 jump Tall_girl
+~button id_choice_0 82 97 102 ignoreTrans jump Tall_girl
 ~btnText id_choice_0 NanumGothic.ttf 24 0 -50 "Tall girl"
 
 ~touchableRes UI/SPR_ChoicesTextBox.png UI/SPR_ChoicesTextBox.png UI/SPR_ChoicesTextBox.png
-~button id_choice_1 82 188 104 jump Blonde_girl
+~button id_choice_1 82 188 104 ignoreTrans jump Blonde_girl
 ~btnText id_choice_1 NanumGothic.ttf 24 0 -50 "Blonde girl"
 
 
 ~touchableRes UI/SPR_ChoicesTextBox.png UI/SPR_ChoicesTextBox.png UI/SPR_ChoicesTextBox.png
-~button id_choice_2 82 286 106 jump Glasses_girl
+~button id_choice_2 82 286 106 ignoreTrans jump Glasses_girl
 ~btnText id_choice_2 NanumGothic.ttf 24  0 -50 "Glasses girl"
 
 wait preventContinueRead
@@ -127,6 +134,8 @@ bookmark Tall_girl
 datavar hasTalkedToMaria = true
 
  script Day_1/Tall_girl.txt Maria_intro
+ 
+ jump Day_1_Decisions
 }
 
 bookmark Blonde_girl
@@ -136,6 +145,8 @@ datavar hasTalkedToAlice = true
 inputLock true
 
 jump Day_1/Blonde_girl.txt
+
+jump Day_1_Decisions
 }
 
 bookmark Glasses_girl
@@ -145,5 +156,13 @@ datavar hasTalkedToYuri = true
 inputLock true
 
 jump Day_1/Glasses_girl.txt
+
+jump Day_1_Decisions
 }
 
+bookmark end
+{
+    "you talked to all girls\w
+    "(Here the player would loop through these options, exhausting them until the player greeted all girls)\w
+~
+}
