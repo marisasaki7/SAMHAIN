@@ -1,4 +1,14 @@
+// make sure key input isn't allowed during visual effect transitions
+{
+    //inputLock true
 
+    ~backlogReset
+    textReadNormalForce false
+
+    // clear: reset multiple settings
+    // use on scene changes
+    clear
+}
 script /Plugins/lvui_26/_system/events.txt register
 script /Plugins/lvui_26/_system/menu.txt
 script /Plugins/lvui_26/_system/macros.txt
@@ -59,3 +69,8 @@ script utils/Hisui.lua
 ~【Hisui】
 "(Hisui): I'll be going then! See you later.\w"
 "Hisui gave Alice a small pat in her head. Had it been anyone else, Alice would definitely have hated this.\w"
+~
+~lua Hide_Hisui()
+~lua Hide_Alice()
+
+jump Day_1/Day_1_MORNING.txt Day_1_Decisions

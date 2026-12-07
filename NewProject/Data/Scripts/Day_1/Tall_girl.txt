@@ -1,3 +1,16 @@
+bookmark Maria_intro
+
+// make sure key input isn't allowed during visual effect transitions
+{
+    //inputLock true
+
+    ~backlogReset
+    textReadNormalForce false
+
+    // clear: reset multiple settings
+    // use on scene changes
+    clear
+}
 
 script /Plugins/lvui_26/_system/events.txt register
 script /Plugins/lvui_26/_system/menu.txt
@@ -47,3 +60,7 @@ script utils/Hisui.lua
 ~【Hisui】
 "(Hisui): Ehehe~ I know my loyal Maria would never miss a club meeting with me.\w"
 "With a gracious smile, Hisui returns to her place. Classes were about to start and she didn't want to disrupt Maria's attention from it. After all, she knew how important the studies were to Maria.\w"
+~
+~lua Hide_Hisui()
+~lua Hide_Maria()
+

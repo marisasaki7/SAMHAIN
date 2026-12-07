@@ -3,8 +3,14 @@ bookmark aaa
 script /Plugins/lvui_26/_system/events.txt register
 script /Plugins/lvui_26/_system/menu.txt
 script /Plugins/lvui_26/_system/macros.txt
-~cg0 id_cg_SPR_DialogueBox_0 UI/SPR_DialogueBox.png -1 210 0 | zoom id_cg_SPR_DialogueBox_0 100% | .fadein id_cg_SPR_DialogueBox_0 600 a3
 
+~datavar hasTalkedToYuri = false
+~datavar hasTalkedToAlice = false
+~datavar hasTalkedToMaria = false
+
+
+
+~cg0 id_cg_SPR_DialogueBox_0 UI/SPR_DialogueBox.png -1 210 0 | zoom id_cg_SPR_DialogueBox_0 100% | .fadein id_cg_SPR_DialogueBox_0 600 a3
 
 ~textboxSkin UI/SPR_DialogueBox.png 0 0 100%
 
@@ -40,7 +46,6 @@ script /Plugins/lvui_26/_system/macros.txt
 "(Classmate 1): Good morning, Hisui!\w
 
 "[Hisui sprite appears]\w
-~cg0 id_cg_hisui1_0 sprites/hisui/hisui1.png -42 -194 102 | zoom id_cg_hisui1_0 100% | .fadein id_cg_hisui1_0 600 a3
 
 
 "The girl's name was //Hisui Tsukishiro.//\w
@@ -98,11 +103,13 @@ script /Plugins/lvui_26/_system/macros.txt
 "[[Blonde girl]]\w
 "[[Glasses girl]]\w
 "(Here the player would loop through these options, exhausting them until the player greeted all girls)\w
+~
+
+bookmark Day_1_Decisions
 
 ~touchableRes UI/SPR_ChoicesTextBox.png UI/SPR_ChoicesTextBox.png UI/SPR_ChoicesTextBox.png
-~button id_choice_0 82 97 102 jump Tall_Girl
+~button id_choice_0 82 97 102 jump Tall_girl
 ~btnText id_choice_0 NanumGothic.ttf 24 0 -50 "Tall girl"
-
 
 ~touchableRes UI/SPR_ChoicesTextBox.png UI/SPR_ChoicesTextBox.png UI/SPR_ChoicesTextBox.png
 ~button id_choice_1 82 188 104 jump Blonde_girl
@@ -113,11 +120,30 @@ script /Plugins/lvui_26/_system/macros.txt
 ~button id_choice_2 82 286 106 jump Glasses_girl
 ~btnText id_choice_2 NanumGothic.ttf 24  0 -50 "Glasses girl"
 
+wait preventContinueRead
 
+bookmark Tall_girl
+{
+datavar hasTalkedToMaria = true
 
-bookmark Tall_Girl
+ script Day_1/Tall_girl.txt Maria_intro
+}
 
 bookmark Blonde_girl
+{
+datavar hasTalkedToAlice = true
+
+inputLock true
+
+jump Day_1/Blonde_girl.txt
+}
 
 bookmark Glasses_girl
+{
+datavar hasTalkedToYuri = true
+
+inputLock true
+
+jump Day_1/Glasses_girl.txt
+}
 

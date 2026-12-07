@@ -1,3 +1,14 @@
+// make sure key input isn't allowed during visual effect transitions
+{
+    //inputLock true
+
+    ~backlogReset
+    textReadNormalForce false
+
+    // clear: reset multiple settings
+    // use on scene changes
+    clear
+}
 
 script /Plugins/lvui_26/_system/events.txt register
 script /Plugins/lvui_26/_system/menu.txt
@@ -6,23 +17,13 @@ script /Plugins/lvui_26/_system/macros.txt
 script utils/character_positions.lua
 script utils/Yuri.lua
 
-~var Yurii = "Yuri"
-~var leftPos = -400
-~var rightPos = 100
-~var centerPos = -200
-
 ~bg0 id_bg_background_SalaDeAula_0 bg/background_SalaDeAula.png | .fadein id_bg_background_SalaDeAula_0 600 a3
-
-//~lua Display_cg("{{Yurii}}", "Smile", "{{leftPos}}")
-
-//~lua Display_cg("{{Yurii}}", "Neutral", "{{rightPos}}")
 
 ~lua Display_Yuri_Happy_Left()
 
 ~cg0 id_cg_SPR_DialogueBox_0 UI/SPR_DialogueBox.png -1 210 0 | zoom id_cg_SPR_DialogueBox_0 100% | .fadein id_cg_SPR_DialogueBox_0 600 a3
 
 ~textboxSkin UI/SPR_DialogueBox.png 0 0 100%
-
 ~textbox0 id_textbox_1 84 477 1 824 500 NanumGothic.ttf 24 on_camera 
 ~useTextbox id_textbox_1
 ~fadein id_textbox_1 600 a3
